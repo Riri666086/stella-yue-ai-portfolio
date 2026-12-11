@@ -4,17 +4,30 @@
 {% block title %}{{ project.title }} | Stella Yue{% endblock %}
 
 {% block content %}
-<section class="detail-hero detail-{{ project.slug }}">
-  <div class="container reveal">
+<section class="detail-hero detail-{{ project.slug }} project-hero">
+  <div class="container">
     <a class="back-link" href="{% url 'projects' %}">← All projects</a>
     <div class="detail-hero-row">
-      <div><p class="eyebrow mt-4">{{ project.category }}</p><h1>{{ project.title }}</h1><p class="lead">{{ project.summary }}</p></div>
+      <div class="case-hero-copy"><p class="eyebrow mt-4">{{ project.category }}</p><h1>{{ project.title }}</h1><p class="lead">{{ project.summary }}</p></div>
+      <div class="case-hero-art" aria-hidden="true">
+        {% if project.slug == 'acehandyman' %}
+        <div class="hero-system-orbit"><span></span><span></span><span></span><span></span></div><div class="hero-system-label">AI AUTOMATION<br><small>REQUEST → QUOTE → REVIEW</small></div>
+        {% elif project.slug == 'job-search-agent' %}
+        <div class="hero-search-line"><span>QUERY</span><i></i><span>ADZUNA</span><i></i><span>SHEETS</span></div><div class="hero-system-label">SEARCH PIPELINE<br><small>STRUCTURED RESULTS</small></div>
+        {% elif project.slug == 'the-fifth-signal' %}
+        <div class="hero-film-frame"><img src="{% static 'images/movie-prompt-2.png' %}" alt="The Fifth Signal poster artwork"><span>THE FIFTH<br><b>SIGNAL</b></span></div><div class="hero-system-label">CINEMATIC AI PRODUCTION<br><small>STORY · IMAGE · SOUND</small></div>
+        {% elif project.slug == 'handwritten-digit-classification' %}
+        <div class="hero-pixel-grid">{% for i in "123456789012345678901234567890123456" %}<i></i>{% endfor %}</div><div class="hero-accuracy">97.78%<small>TEST ACCURACY</small></div>
+        {% elif project.slug == 'rally-league' %}
+        <div class="hero-court"><span></span><span></span><span></span></div><div class="hero-system-label">LEAGUE OPERATIONS<br><small>PLAN · PLAY · REVIEW</small></div>
+        {% endif %}
+      </div>
       {% if project.demo_url or project.github_url %}<div class="detail-links">{% if project.demo_url %}<a class="btn btn-primary" href="{{ project.demo_url }}" target="_blank" rel="noreferrer">Open live demo</a>{% endif %}{% if project.github_url %}<a class="btn btn-outline-primary" href="{{ project.github_url }}" target="_blank" rel="noreferrer">View GitHub</a>{% endif %}</div>{% endif %}
     </div>
   </div>
 </section>
 
-<main class="detail-main">
+<main class="detail-main project-case-study project-{{ project.slug }}">
   <div class="container">
     {% if project.slug == 'acehandyman' %}
     <section class="case-intro reveal"><p class="eyebrow">01 / BUSINESS CONTEXT</p><h2>A service request becomes a reviewable quote</h2><p class="case-lead">{{ project.business_problem }}</p></section>
