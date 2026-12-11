@@ -1,0 +1,13 @@
+.venv*/
+__pycache__/
+*.py[cod]
+db.sqlite3
+staticfiles/
+.env
+.DS_Store
+*.sqlite3-journal
+staticfiles/
+Portfolio_Assets/**/private*
+Portfolio_Assets/**/original*
+Langchain_job_search/google_credentials.json
+*.log

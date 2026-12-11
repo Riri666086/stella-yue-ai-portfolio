@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Projects | Stella Yue{% endblock %}
+
+{% block content %}
+<section class="page-hero projects-hero"><div class="container reveal"><p class="eyebrow">PORTFOLIO / 05 CASE STUDIES</p><h1>Work that connects systems to outcomes.</h1><p class="lead">A visual tour through automation, AI-assisted search, generative storytelling, machine learning, and web application design.</p></div></section>
+<section class="section projects-section"><div class="container"><div class="cover-grid">
+{% for project in projects %}
+  <a class="project-cover cover-{{ project.slug }} reveal" href="{% url 'project_detail' project.slug %}">
+    <div class="cover-visual">
+      {% if project.slug == 'job-search-agent' %}<img src="{% static 'images/job-workflow-page-3-1.jpeg' %}" alt="Job Search Agent execution evidence">
+      {% elif project.slug == 'the-fifth-signal' %}<img src="{% static 'images/movie-prompt-2.png' %}" alt="The Fifth Signal poster">
+      {% elif project.slug == 'handwritten-digit-classification' %}<img src="{% static 'images/prediction-examples.png' %}" alt="Handwritten digit prediction examples"><span class="cover-metric">97.78%<small>test accuracy</small></span>
+      {% elif project.slug == 'rally-league' %}<img src="{% static 'images/rally-crops/schedule-scores-focus.png' %}" alt="Rally League schedule and scores">
+      {% else %}<img src="{% static project.visual %}" alt="{{ project.visual_alt }}">{% endif %}
+    </div>
+    <div class="cover-content"><span class="tag">{{ project.category }}</span><h2>{{ project.title }}</h2><p>{{ project.summary }}</p><span class="cover-link">Explore project <span>↗</span></span></div>
+  </a>
+{% endfor %}
+</div></div></section>
+{% endblock %}
