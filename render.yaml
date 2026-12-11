@@ -2,7 +2,7 @@ services:
   - type: web
     name: stella-yue-ai-portfolio
     runtime: python
-    buildCommand: bash build.sh
+  buildCommand: pip install -r requirements.txt && bash build.sh
     startCommand: gunicorn portfolio_site.wsgi:application
     envVars:
       - key: SECRET_KEY
